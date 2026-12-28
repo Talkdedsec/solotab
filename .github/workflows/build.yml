@@ -1,0 +1,37 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+
+      - run: dotnet build -c Release -warnaserror
+
+      # A window program does not hold the console, so wait for it and read its report.
+      - name: Self test
+        shell: pwsh
+        timeout-minutes: 5
+        run: |
+          $env:SOLOTAB_HOME = "$env:RUNNER_TEMP\solotab-home"
+          $p = Start-Process bin/Release/net48/SoloTab.exe '--selftest', 'report.txt' -PassThru -Wait
+          Get-Content report.txt
+          exit $p.ExitCode
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: SoloTab
+          path: bin/Release/net48/SoloTab.exe
+          retention-days: 14

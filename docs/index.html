@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SoloTab: turn any website into a Windows program</title>
+<meta name="description" content="Type an address and the site gets its own window, icon and place in the Start menu. One small file, free and open source, English and Turkish.">
+<link rel="canonical" href="https://talkdedsec.github.io/solotab/">
+<meta name="theme-color" content="#121212">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SoloTab: turn any website into a Windows program">
+<meta property="og:description" content="Its own window, its own icon, its own sign-in. One small file, free and open source.">
+<meta property="og:url" content="https://talkdedsec.github.io/solotab/">
+<meta property="og:image" content="https://talkdedsec.github.io/solotab/og.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css">
+<script src="site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main" data-tr="İçeriğe geç">Skip to content</a>
+<header>
+  <a class="brand" href="#main"><img src="favicon.svg" width="32" height="32" alt="">SoloTab</a>
+  <nav>
+    <a href="#limits" data-tr="Sınırlar">Limits</a>
+    <a href="https://github.com/Talkdedsec/solotab">GitHub</a>
+    <button id="lang" type="button" lang="tr">Türkçe</button>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <h1 data-tr="Sevdiğin siteyi programa çevir.">Turn a site you love into a program.</h1>
+    <p class="lede" data-tr="Adresini yaz. Kendi penceresi, kendi simgesi ve Başlat menüsünde yeri olsun. Windows için ücretsiz ve açık kaynak.">Type its address. It gets its own window, its own icon and a place in the Start menu. Free and open source, for Windows.</p>
+    <a class="button" href="https://github.com/Talkdedsec/solotab/releases/latest" data-tr="Windows için indir">Download for Windows</a>
+    <p class="note" data-tr="1,2 MB'lık tek dosya. Kurulum ve yönetici izni gerekmez.">One 1.2 MB file. No installer, no admin rights.</p>
+  </section>
+
+  <div class="stage">
+    <img class="back" src="img/window.png" data-tr-src="img/window.tr.png" width="1596" height="1141" alt="The SoloTab window: six sites as coloured cards and the settings of one program" data-tr-alt="SoloTab penceresi: renkli kartlar halinde altı site ve bir programın ayarları">
+    <img class="front" src="img/site.png" data-tr-src="img/site.tr.png" width="1282" height="861" alt="Wikipedia in its own window, with no address bar or tabs" data-tr-alt="Vikipedi kendi penceresinde, adres çubuğu ve sekmeler olmadan">
+  </div>
+
+  <section class="points">
+    <div><h2 data-tr="İki hesap, iki program">Two accounts, two programs</h2><p data-tr="Her programın oturumu ayrıdır. Aynı siteyi iş ve ev hesabın için iki kez ekleyebilirsin.">Every program keeps its own sign-in. Add the same site twice, once for work and once for home.</p></div>
+    <div><h2 data-tr="Bağlantılar dağılmaz">Links stay sorted</h2><p data-tr="Başka sitelerin bağlantıları normal tarayıcında açılır. Pencerede yalnız kendi sitesi kalır.">Links to other sites open in your normal browser. Only the site itself stays in the window.</p></div>
+    <div><h2 data-tr="İstersen reklamsız">Ad blocking if you want it</h2><p data-tr="Ayarı açınca uBlock Origin Lite kendi yayın sayfasından indirilir.">Turn it on and uBlock Origin Lite is downloaded from its own releases.</p></div>
+  </section>
+
+  <section class="split">
+    <h2 data-tr="Pencerenin içinde">Inside the window</h2>
+    <dl>
+      <dt data-tr="Başlığa sağ tık">Right-click the title</dt>
+      <dd data-tr="Hep üstte tut, sesi kapat, tarayıcıda aç veya ayarlara git.">Keep it on top, mute it, open the page in your browser or go to its settings.</dd>
+      <dt data-tr="Okunmamış sayısı">Unread count</dt>
+      <dd data-tr="Site sayıyı sayfa başlığına yazıyorsa görev çubuğunda görünür.">Shown on the taskbar when the site puts it in the page title.</dd>
+      <dt data-tr="Arka planda çalışma">Running in the background</dt>
+      <dd data-tr="İstersen kapatınca saatin yanında kalır ve Windows ile başlar.">If you like, it stays next to the clock when closed and starts with Windows.</dd>
+      <dt data-tr="Ortak web motoru">A shared web engine</dt>
+      <dd data-tr="Üç site açıkken, her siteye ayrı motora göre yaklaşık 330 MB daha az bellek kullandı. Tek sitede fark yok.">With three sites open it used about 330 MB less memory than one engine per site. With one site there is no difference.</dd>
+    </dl>
+  </section>
+
+  <section id="limits" class="split">
+    <h2 data-tr="Bilmen gerekenler">Good to know</h2>
+    <ul>
+      <li data-tr="Google, bu tür programlarda girişi reddedebilir. SoloTab bunu aşmaya çalışmaz.">Google may refuse to sign you in inside programs like this. SoloTab does not try to get around it.</li>
+      <li data-tr="Reklam engelleme YouTube'daki video reklamlarla denenmedi.">Ad blocking has not been tested with video ads on YouTube.</li>
+      <li data-tr="Windows 11'de denendi. Windows 10'da çalışması beklenir ama denenmedi.">Tested on Windows 11. It is expected to work on Windows 10 but has not been tried there.</li>
+      <li data-tr="Dosya henüz imzalı değil, Windows uyarı gösterebilir.">The file is not code-signed yet, so Windows may show a warning.</li>
+      <li data-tr="Hesap ve kullanım takibi yok. Adı ve simgeyi doğrudan siteden ister.">No account and no telemetry. It asks the site itself for its name and icon.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <a class="brand" href="https://talkdedsec.com"><img src="img/talkdedsec.png" width="36" height="36" alt="">talkdedsec.com</a>
+  <a href="https://github.com/Talkdedsec">github.com/Talkdedsec</a>
+  <a href="https://github.com/Talkdedsec/solotab/blob/main/LICENSE" data-tr="MIT Lisansı">MIT License</a>
+  <p class="note" data-tr="Görseldeki sayfa Vikipedi'dendir (CC BY-SA 4.0). Site adları ve logoları sahiplerinindir.">The page shown is from Wikipedia (CC BY-SA 4.0). Site names and logos belong to their owners.</p>
+</footer>
+</body>
+</html>
