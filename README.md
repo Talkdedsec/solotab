@@ -8,6 +8,7 @@
 Type its address. It gets its own window, its own icon and a place in the Start menu.
 
 [![Build](https://github.com/Talkdedsec/solotab/actions/workflows/build.yml/badge.svg)](https://github.com/Talkdedsec/solotab/actions/workflows/build.yml)
+[![Release](https://img.shields.io/github/v/release/Talkdedsec/solotab?label=release&color=b6ff00&labelColor=141414)](https://github.com/Talkdedsec/solotab/releases/latest)
 ![Windows 10 and 11](https://img.shields.io/badge/Windows-10%20%7C%2011-b6ff00?labelColor=141414)
 [![MIT license](https://img.shields.io/badge/license-MIT-b6ff00?labelColor=141414)](LICENSE)
 

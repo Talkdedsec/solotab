@@ -8,6 +8,7 @@
 Adresini yaz. Kendi penceresi, kendi simgesi ve Başlat menüsünde yeri olsun.
 
 [![Derleme](https://github.com/Talkdedsec/solotab/actions/workflows/build.yml/badge.svg)](https://github.com/Talkdedsec/solotab/actions/workflows/build.yml)
+[![Sürüm](https://img.shields.io/github/v/release/Talkdedsec/solotab?label=s%C3%BCr%C3%BCm&color=b6ff00&labelColor=141414)](https://github.com/Talkdedsec/solotab/releases/latest)
 ![Windows 10 ve 11](https://img.shields.io/badge/Windows-10%20%7C%2011-b6ff00?labelColor=141414)
 [![MIT lisansı](https://img.shields.io/badge/lisans-MIT-b6ff00?labelColor=141414)](LICENSE)
 
