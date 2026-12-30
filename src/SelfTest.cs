@@ -35,6 +35,7 @@ static class SelfTest
         {
             Rules();
             Files();
+            Shortcuts();
             Window(more.Contains("--net"));
         }
         catch (Exception e) { Check(false, e.ToString()); }
@@ -83,10 +84,16 @@ static class SelfTest
         using (var small = new Icon(new MemoryStream(icon), 16, 16)) Check(small.Width == 16 && Pictures.Decode(icon)?.PixelWidth == 256, "icon file has small and large pictures");
         Check(Pictures.Decode([1, 2, 3]) == null && Pictures.Decode([]) == null, "broken pictures are refused");
 
+        Shell.Update();
+        Check(!File.Exists(Shell.InstalledExe), "opening SoloTab without any programs installs nothing");
         var site = Make("Deneme Ş", "https://example.com/");
         string Link(string folder, string name) => Path.Combine(Store.Home, "links", folder, name + ".lnk");
         Check(Store.All().Count == 1 && Store.Find(site.Id)?.Name == "Deneme Ş", "site is stored");
         Check(File.Exists(Shell.InstalledExe) && Shell.ReadLink(Link("Programs", site.Name)) == "--app " + site.Id && File.Exists(Link("DesktopDirectory", site.Name)), "exe and shortcuts are in place");
+        var bytes = File.ReadAllBytes(Shell.InstalledExe);
+        File.WriteAllText(Shell.InstalledExe, "an older version");
+        Shell.Update();
+        Check(File.ReadAllBytes(Shell.InstalledExe).SequenceEqual(bytes) && !File.Exists(Shell.InstalledExe + ".new"), "opening a new version updates the installed copy");
         Check(Store.FreeName("deneme ş", "") == "deneme ş 2" && Store.FreeName("Deneme Ş", site.Id) == "Deneme Ş", "names do not clash");
         var changed = site.Copy();
         (changed.Name, changed.Desktop) = ("Yeni", false);
@@ -96,6 +103,44 @@ static class SelfTest
         File.WriteAllText(Path.Combine(changed.Folder, "site.json"), "{broken");
         Check(Store.All().Count == 0, "a damaged site file is skipped");
         Check(Shell.Remove(changed).Result && !Directory.Exists(changed.Folder) && !File.Exists(Link("Programs", "Yeni")), "removing leaves nothing behind");
+    }
+
+    // Another program already has a shortcut with the name of the site.
+    static void Shortcuts()
+    {
+        const string url = "https://example.com/";
+        string Link(string folder, string name) => Path.Combine(Store.Home, "links", folder, name + ".lnk");
+        string[] folders = ["DesktopDirectory", "Programs"];
+        string Of(Site s) => string.Join(", ", folders.SelectMany(f => Directory.GetFiles(Path.GetDirectoryName(Link(f, ""))).Where(x => Shell.ReadLink(x) == "--app " + s.Id).Select(x => f[0] + ":" + Path.GetFileNameWithoutExtension(x)).OrderBy(x => x, StringComparer.Ordinal)));
+        var other = Make("Başka", url);
+        void Taken() { foreach (var f in folders) File.Copy(Link(f, "Başka"), Link(f, "Aynı"), true); }
+        Taken();
+        const string untouched = "D:Aynı, D:Başka, P:Aynı, P:Başka";
+
+        var site = Make("Aynı", url);
+        Check(Of(site) == "D:Aynı (SoloTab), P:Aynı (SoloTab)" && Of(other) == untouched, "a shortcut of another program is not replaced: " + Of(site));
+        var changed = site.Copy();
+        changed.Desktop = false;
+        Shell.Register(changed, site);
+        Check(Of(site) == "P:Aynı (SoloTab)" && Of(other) == untouched, "the desktop shortcut goes when it is turned off: " + Of(site));
+        Shell.Register(site, changed);
+        var renamed = site.Copy();
+        renamed.Name = "Yeni ad";
+        Shell.Register(renamed, site);
+        Check(Of(site) == "D:Yeni ad, P:Yeni ad" && Of(other) == untouched, "renaming leaves no second shortcut: " + Of(site));
+        Shell.Register(site, renamed);
+        foreach (var f in folders) File.Delete(Link(f, "Aynı"));
+        Shell.Register(site, site);
+        Check(Of(site) == "D:Aynı, P:Aynı", "the plain name is used once it is free: " + Of(site));
+        foreach (var f in folders) File.Copy(Link(f, "Başka"), Link(f, "Aynı (SoloTab)"));
+        Shell.Register(site, site);
+        Check(Of(site) == "D:Aynı, P:Aynı" && Of(other) == "D:Aynı (SoloTab), D:Başka, P:Aynı (SoloTab), P:Başka", "saving again changes nothing: " + Of(site));
+        foreach (var f in folders) File.Delete(Link(f, "Aynı (SoloTab)"));
+        Taken();
+        Shell.Register(site, site);
+        Check(Shell.Remove(site).Result && Of(site) == "" && Of(other) == untouched, "removing deletes only the site's own shortcuts: " + Of(site));
+        Check(Shell.Remove(other).Result, "the other site is removed");
+        foreach (var f in folders) File.Delete(Link(f, "Aynı"));
     }
 
     static void Window(bool net)

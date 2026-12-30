@@ -12,7 +12,7 @@
     <AssemblyName>SoloTab</AssemblyName>
     <ApplicationIcon>assets\solotab.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
-    <Version>0.2.1</Version>
+    <Version>0.2.2</Version>
     <Company>Talkdedsec</Company>
     <Product>SoloTab</Product>
     <Copyright>Talkdedsec</Copyright>

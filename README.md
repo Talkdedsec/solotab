@@ -90,6 +90,12 @@ With GitHub, Wikipedia and YouTube open, sharing one engine used about 1,200 MB 
 </details>
 
 <details>
+<summary><b>How do I update it?</b></summary>
+
+Close SoloTab, download the new `SoloTab.exe` from the [latest release](https://github.com/Talkdedsec/solotab/releases/latest) and open it. Your programs and sign-ins stay. A program that is open uses the new version the next time it starts; if it keeps running next to the clock, choose **Exit** there first.
+</details>
+
+<details>
 <summary><b>How do I remove a program?</b></summary>
 
 Open its settings in SoloTab and choose **Remove**, or uninstall it from Windows Settings like any other program. Its sign-in and data are deleted too.
@@ -128,7 +134,9 @@ Remove-Item Env:SOLOTAB_HOME
 
 ## Credits
 
-SoloTab contains the [WebView2 SDK](https://www.nuget.org/packages/Microsoft.Web.WebView2) libraries; see [THIRD-PARTY.txt](THIRD-PARTY.txt). uBlock Origin Lite is a separate GPL-3.0 project and is not part of SoloTab. The page in the second picture is from [Wikipedia](https://en.wikipedia.org/wiki/Aurora), CC BY-SA 4.0. Site names and logos belong to their owners, who have no connection with SoloTab.
+SoloTab contains the [WebView2 SDK](https://www.nuget.org/packages/Microsoft.Web.WebView2) libraries; see [THIRD-PARTY.txt](THIRD-PARTY.txt). uBlock Origin Lite is a separate GPL-3.0 project and is not part of SoloTab. Site names and logos belong to their owners, who have no connection with SoloTab.
+
+The second picture shows [“Aurora” on Wikipedia](https://en.wikipedia.org/wiki/Aurora), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The four photos in the picture are by [AstroAnthony](https://commons.wikimedia.org/wiki/File:Flames_in_the_sky.jpg) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), [W.carter](https://commons.wikimedia.org/wiki/File:G5_aurora_over_Tuntorp,_Lysekil_Municipality_15.jpg) ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)), the US Air Force and NASA (public domain).
 
 ---
 

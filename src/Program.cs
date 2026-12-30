@@ -80,6 +80,7 @@ static class Program
             return 0;
         }
         Shell.CleanUp();
+        Shell.Update();
         var app = new Application();
         var window = new Manager();
         void EditAsked()

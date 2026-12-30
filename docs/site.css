@@ -44,6 +44,8 @@ li { list-style: none; padding: 0 0 16px 28px; position: relative; }
 li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 14px; height: 8px; border-radius: 4px; background: var(--accent); }
 footer { flex-wrap: wrap; gap: 12px 32px; border-top: 1px solid var(--line); padding: 28px 0 44px; }
 footer .note { flex-basis: 100%; margin: 0; }
+/* The picture differs by language, and so do its credits. */
+:root[lang="en"] .note[lang="tr"], :root[lang="tr"] .note[lang="en"] { display: none; }
 
 @media (max-width: 860px) {
   .split, .points { grid-template-columns: minmax(0, 1fr); }

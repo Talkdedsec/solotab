@@ -90,6 +90,12 @@ GitHub, Wikipedia ve YouTube açıkken ortak motor 14 işlemde yaklaşık 1.200 
 </details>
 
 <details>
+<summary><b>Nasıl güncellerim?</b></summary>
+
+SoloTab'ı kapat, [son sürümden](https://github.com/Talkdedsec/solotab/releases/latest) yeni `SoloTab.exe` dosyasını indirip aç. Programların ve oturumların kalır. Açık olan program, yeni sürümü bir sonraki açılışında kullanır; saatin yanında çalışıyorsa önce oradaki simgesinden **Çıkış**'ı seç.
+</details>
+
+<details>
 <summary><b>Bir programı nasıl silerim?</b></summary>
 
 SoloTab'da ayarlarını açıp **Sil**'e bas ya da Windows Ayarları'ndan herhangi bir program gibi kaldır. Oturumu ve verileri de silinir.
@@ -128,7 +134,9 @@ Remove-Item Env:SOLOTAB_HOME
 
 ## Kaynaklar
 
-SoloTab, [WebView2 SDK](https://www.nuget.org/packages/Microsoft.Web.WebView2) kitaplıklarını içerir; bkz. [THIRD-PARTY.txt](THIRD-PARTY.txt). uBlock Origin Lite ayrı bir GPL-3.0 projesidir ve SoloTab'ın parçası değildir. İkinci görseldeki sayfa [Vikipedi](https://tr.wikipedia.org/wiki/Kapadokya)'dendir, CC BY-SA 4.0. Site adları ve logoları sahiplerinindir, SoloTab ile bağlantıları yoktur.
+SoloTab, [WebView2 SDK](https://www.nuget.org/packages/Microsoft.Web.WebView2) kitaplıklarını içerir; bkz. [THIRD-PARTY.txt](THIRD-PARTY.txt). uBlock Origin Lite ayrı bir GPL-3.0 projesidir ve SoloTab'ın parçası değildir. Site adları ve logoları sahiplerinindir, SoloTab ile bağlantıları yoktur.
+
+İkinci görselde [Vikipedi'nin “Kapadokya” sayfası](https://tr.wikipedia.org/wiki/Kapadokya) görünüyor, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). O sayfadaki haritanın Türkçesini [Hedda Gabler](https://commons.wikimedia.org/wiki/File:Map_Anatolia_ancient_regions-tr.svg) hazırladı ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)), [aslı](https://commons.wikimedia.org/wiki/File:Map_Anatolia_ancient_regions-en.svg) MinisterForBadTimes, Emok ve Roke'un ([CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)).
 
 ---
 

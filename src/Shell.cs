@@ -17,8 +17,10 @@ static class Shell
     const string UninstallKey = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\";
 
     static string Folder(Environment.SpecialFolder f) => Store.Testing ? Path.Combine(Store.Home, "links", f.ToString()) : Environment.GetFolderPath(f);
-    static string StartLink(Site s) => Path.Combine(Folder(Environment.SpecialFolder.Programs), s.Name + ".lnk");
-    static string DesktopLink(Site s) => Path.Combine(Folder(Environment.SpecialFolder.DesktopDirectory), s.Name + ".lnk");
+    const Environment.SpecialFolder Start = Environment.SpecialFolder.Programs, Desktop = Environment.SpecialFolder.DesktopDirectory;
+
+    // The second name is for when another program already has a shortcut with the first.
+    static string[] LinkFiles(Environment.SpecialFolder folder, Site s) => [Path.Combine(Folder(folder), s.Name + ".lnk"), Path.Combine(Folder(folder), s.Name + " (SoloTab).lnk")];
 
     // Shortcuts need an exe that stays where it is, not one in the downloads folder.
     public static string InstalledExe => Path.Combine(Store.Home, "SoloTab.exe");
@@ -32,22 +34,42 @@ static class Shell
             var (theirs, mine) = (FileVersionInfo.GetVersionInfo(InstalledExe), FileVersionInfo.GetVersionInfo(me));
             if (new Version(theirs.FileVersion ?? "0.0") > new Version(mine.FileVersion ?? "0.0")) return;
             if (File.ReadAllBytes(InstalledExe).SequenceEqual(File.ReadAllBytes(me))) return;
+        }
+        Directory.CreateDirectory(Store.Home);
+        // Whatever goes wrong, the shortcuts must not be left without an exe: copy first, then swap, and swap back if that fails.
+        var fresh = InstalledExe + ".new";
+        File.Copy(me, fresh, true);
+        string? old = null;
+        if (File.Exists(InstalledExe))
+        {
             // A running exe cannot be overwritten, but it can be renamed.
-            var old = InstalledExe + ".old";
+            old = InstalledExe + ".old";
             try { File.Delete(old); }
             catch (Exception e) when (e is IOException or UnauthorizedAccessException) { old = InstalledExe + "." + Guid.NewGuid().ToString("N").Substring(0, 6) + ".old"; }
             File.Move(InstalledExe, old);
         }
-        Directory.CreateDirectory(Store.Home);
-        File.Copy(me, InstalledExe);
+        try { File.Move(fresh, InstalledExe); }
+        catch when (old != null)
+        {
+            File.Move(old, InstalledExe);
+            throw;
+        }
+    }
+
+    // Opening a new version is enough to update: the programs, and Windows when it removes one, use the installed copy.
+    public static void Update()
+    {
+        if (!File.Exists(InstalledExe)) return;
+        try { Install(); }
+        catch (Exception) { } // must not keep the window from opening; tried again the next time
     }
 
     public static void Register(Site site, Site? before)
     {
         if (before != null && before.Name != site.Name) DeleteLinks(before);
-        WriteLink(StartLink(site), site);
-        if (site.Desktop) WriteLink(DesktopLink(site), site);
-        else DeleteLink(DesktopLink(site), site);
+        WriteLink(Start, site);
+        if (site.Desktop) WriteLink(Desktop, site);
+        else DeleteLinks(Desktop, site);
         SHChangeNotify(0x08000000, 0, 0, 0); // icons may have changed
         if (Store.Testing) return;
         using (var run = Registry.CurrentUser.CreateSubKey(RunKey))
@@ -107,8 +129,13 @@ static class Shell
 
     static void DeleteLinks(Site site)
     {
-        DeleteLink(StartLink(site), site);
-        DeleteLink(DesktopLink(site), site);
+        DeleteLinks(Start, site);
+        DeleteLinks(Desktop, site);
+    }
+
+    static void DeleteLinks(Environment.SpecialFolder folder, Site site)
+    {
+        foreach (var file in LinkFiles(folder, site)) DeleteLink(file, site);
     }
 
     // Only our own: another program may have a shortcut with the same name.
@@ -119,9 +146,11 @@ static class Shell
 
     static string Arguments(Site site) => "--app " + site.Id;
 
-    static void WriteLink(string file, Site site)
+    static void WriteLink(Environment.SpecialFolder folder, Site site)
     {
-        if (File.Exists(file) && ReadLink(file) != Arguments(site)) file = Path.Combine(Path.GetDirectoryName(file)!, site.Name + " (SoloTab).lnk");
+        var names = LinkFiles(folder, site);
+        var taken = File.Exists(names[0]) && ReadLink(names[0]) != Arguments(site);
+        var file = names[taken ? 1 : 0];
         Directory.CreateDirectory(Path.GetDirectoryName(file)!);
         var link = (IShellLinkW)new ShellLink();
         link.SetPath(InstalledExe);
@@ -140,6 +169,7 @@ static class Shell
         finally { Marshal.FreeCoTaskMem(value.Text); }
         ((IPersistFile)link).Save(file, true);
         Marshal.FinalReleaseComObject(link);
+        if (!taken) DeleteLink(names[1], site); // from when the first name was taken
     }
 
     public static string? ReadLink(string file)
